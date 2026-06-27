@@ -49,21 +49,54 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
+  String _parseAuthError(String error) {
+    if (error.contains('NotAuthorizedException')) {
+      return 'Incorrect email or password. Please try again.';
+    } else if (error.contains('UserNotFoundException')) {
+      return 'No account found with this email.';
+    } else if (error.contains('UserNotConfirmedException')) {
+      return 'Please verify your email before logging in.';
+    } else if (error.contains('LimitExceededException')) {
+      return 'Too many attempts. Please try again later.';
+    } else if (error.contains('InvalidParameterException')) {
+      return 'Password must be at least 8 characters with numbers/symbols.';
+    }
+    return 'Login failed. Please check your credentials.';
+  }
+
   Future<void> _signIn() async {
     if (!_formKey.currentState!.validate()) return;
-    await ref.read(authNotifierProvider.notifier).signIn(_emailCtrl.text.trim(), _passwordCtrl.text);
+    
+    // Perform sign in
+    await ref.read(authNotifierProvider.notifier).signIn(
+      _emailCtrl.text.trim(), 
+      _passwordCtrl.text
+    );
+    
+    // Check state AFTER the await
     final state = ref.read(authNotifierProvider);
+    
     if (state.hasError) {
       if (!mounted) return;
-      final error = state.error.toString();
-      if (error.contains('UserNotConfirmedException')) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please verify your email before logging in.'), backgroundColor: AppColors.warning));
+      final errorStr = state.error.toString();
+      
+      if (errorStr.contains('UserNotConfirmedException')) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please verify your email before logging in.'), backgroundColor: AppColors.warning)
+        );
         context.go('/verify-email?email=${_emailCtrl.text.trim()}');
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error), backgroundColor: AppColors.error));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(_parseAuthError(errorStr)), 
+            backgroundColor: AppColors.error,
+            behavior: SnackBarBehavior.floating,
+          )
+        );
       }
-    } else {
+    } else if (!state.isLoading) {
       if (!mounted) return;
+      // If no error and not loading, we are logged in!
       context.go(widget.redirectTo ?? '/');
     }
   }
@@ -84,8 +117,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 48),
-                const Icon(Icons.eco, size: 48, color: AppColors.primary),
-                const SizedBox(height: 16),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Image.asset('assets/images/NG.png', height: 40),
+                    const SizedBox(width: 12),
+                    Image.asset('assets/images/Brand_name.png', height: 40),
+                  ],
+                ),
+                const SizedBox(height: 24),
                 const Text(AppStrings.login, style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                 const SizedBox(height: 8),
                 Text('Welcome back to ${AppStrings.appName}', style: const TextStyle(color: AppColors.textSecondary)),
@@ -93,8 +133,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 TextFormField(
                   controller: _emailCtrl,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(labelText: AppStrings.email, prefixIcon: Icon(Icons.email_outlined)),
-                  validator: (v) => v == null || !v.contains('@') ? 'Enter a valid email' : null,
+                  decoration: const InputDecoration(
+                    labelText: AppStrings.email, 
+                    prefixIcon: Icon(Icons.email_outlined),
+                    hintText: 'example@gmail.com'
+                  ),
+                  validator: (v) {
+                    if (v == null || v.isEmpty) return 'Email is required';
+                    if (!v.contains('@')) return 'Enter a valid email address';
+                    return null;
+                  },
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
@@ -103,9 +151,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   decoration: InputDecoration(
                     labelText: AppStrings.password,
                     prefixIcon: const Icon(Icons.lock_outline),
-                    suffixIcon: IconButton(icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility), onPressed: () => setState(() => _obscurePassword = !_obscurePassword)),
+                    suffixIcon: IconButton(
+                      icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility), 
+                      onPressed: () => setState(() => _obscurePassword = !_obscurePassword)
+                    ),
                   ),
-                  validator: (v) => v == null || v.length < 6 ? 'Password must be at least 6 characters' : null,
+                  validator: (v) {
+                    if (v == null || v.isEmpty) return 'Password is required';
+                    if (v.length < 8) return 'Password must be at least 8 characters';
+                    return null;
+                  },
                 ),
                 const SizedBox(height: 8),
                 Align(alignment: Alignment.centerRight, child: TextButton(onPressed: _forgotPassword, child: const Text(AppStrings.forgotPassword))),

@@ -1,4 +1,4 @@
-name: nexagrow
+name: Nexagrow
 description: NexaGrow - Organic Moringa & Wellness Products
 publish_to: 'none'
 version: 1.0.0+1
@@ -70,6 +70,23 @@ dev_dependencies:
   freezed: any
   json_serializable: any
   hive_generator: any
+  flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.4.0
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/app_icon.png"
+
+flutter_native_splash:
+  background_image: "assets/images/mobile.png"
+  image: "assets/images/Nexagrow logo.png"
+  android_12:
+    image: "assets/images/Nexagrow logo.png"
+    color: "#FAF8F5"
+  fullscreen: true
 
 flutter:
   uses-material-design: true
@@ -87,3 +104,4 @@ flutter:
   #         weight: 600
   #       - asset: assets/fonts/Poppins-Bold.ttf
   #         weight: 700
+

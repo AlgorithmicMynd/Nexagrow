@@ -28,10 +28,24 @@ class AuthNotifier extends StateNotifier<AsyncValue<void>> {
         () async => AuthService.signInWithEmail(email, password));
   }
 
-  Future<void> signUp(String email, String password, String name) async {
+  Future<void> signUp({
+    required String email,
+    required String password,
+    required String name,
+    required String phoneNumber,
+    required String birthdate,
+    required String gender,
+  }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-        () async => AuthService.signUpWithEmail(email, password, name));
+        () async => AuthService.signUpWithEmail(
+          email: email,
+          password: password,
+          name: name,
+          phoneNumber: phoneNumber,
+          birthdate: birthdate,
+          gender: gender,
+        ));
   }
 
   Future<void> confirmSignUp(String email, String code) async {

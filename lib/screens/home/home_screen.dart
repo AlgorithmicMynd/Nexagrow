@@ -16,61 +16,76 @@ class HomeScreen extends ConsumerWidget {
       backgroundColor: AppColors.cream,
       body: CustomScrollView(
         slivers: [
+          // Announcement Bar — matches website marquee
+          SliverToBoxAdapter(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [AppColors.leaf700, AppColors.leaf600],
+                ),
+              ),
+              child: const SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    SizedBox(width: 20),
+                    _MarqueeText(text: '🌿 100% Organic Moringa'),
+                    _MarqueeText(text: '🚚 Free Shipping on ₹1499+'),
+                    _MarqueeText(text: '⚡ Shop Now & Save 10%'),
+                    SizedBox(width: 20),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
           // App bar — matches website header style
           SliverAppBar(
-            floating: true,
-            snap: true,
+            pinned: true,
             backgroundColor: Colors.white,
             surfaceTintColor: Colors.transparent,
             elevation: 0,
-            shadowColor: AppColors.leaf200.withOpacity(0.4),
-            title: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: AppColors.leaf500,
-                    borderRadius: BorderRadius.circular(8),
+            leading: Padding(
+              padding: const EdgeInsets.only(left: 16),
+              child: Image.asset('assets/images/NG.png', color: AppColors.leaf600),
+            ),
+            leadingWidth: 46,
+            title: RichText(
+              text: const TextSpan(
+                children: [
+                  TextSpan(
+                    text: 'Nexa Grow ',
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.leaf800,
+                    ),
                   ),
-                  child: const Icon(Icons.eco, color: Colors.white, size: 18),
-                ),
-                const SizedBox(width: 10),
-                RichText(
-                  text: const TextSpan(
-                    children: [
-                      TextSpan(
-                        text: 'Nexa',
-                        style: TextStyle(
-                          fontFamily: 'Poppins',
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.leaf800,
-                        ),
-                      ),
-                      TextSpan(
-                        text: 'Grow',
-                        style: TextStyle(
-                          fontFamily: 'Poppins',
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.leaf500,
-                        ),
-                      ),
-                    ],
+                  TextSpan(
+                    text: 'Farms',
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.leaf500,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             actions: [
               IconButton(
-                icon: const Icon(Icons.search_outlined, color: AppColors.leaf800),
+                icon: const Icon(Icons.search_outlined, color: AppColors.leaf800, size: 22),
                 onPressed: () => context.go('/search'),
               ),
               IconButton(
-                icon: const Icon(Icons.favorite_border, color: AppColors.leaf800),
+                icon: const Icon(Icons.favorite_border, color: AppColors.leaf800, size: 22),
                 onPressed: () => context.go('/wishlist'),
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: 8),
             ],
           ),
 
@@ -78,46 +93,35 @@ class HomeScreen extends ConsumerWidget {
           SliverToBoxAdapter(
             child: Container(
               margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-              height: 200,
+              height: 220,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppColors.leaf700, AppColors.leaf500, AppColors.leaf400],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+                color: AppColors.leaf700,
+                borderRadius: BorderRadius.circular(24),
+                image: const DecorationImage(
+                  image: AssetImage('assets/images/herosection.png'),
+                  fit: BoxFit.cover,
+                  opacity: 0.8,
                 ),
-                borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.leaf600.withOpacity(0.3),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
+                    color: AppColors.leaf800.withOpacity(0.2),
+                    blurRadius: 20,
+                    offset: const Offset(0, 10),
                   ),
                 ],
               ),
               child: Stack(
                 children: [
-                  // Decorative circles
-                  Positioned(
-                    right: -20,
-                    top: -20,
-                    child: Container(
-                      width: 140,
-                      height: 140,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.08),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    right: 40,
-                    bottom: -30,
-                    child: Container(
-                      width: 100,
-                      height: 100,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.06),
-                        shape: BoxShape.circle,
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24),
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.black.withOpacity(0.5),
+                          Colors.transparent,
+                        ],
+                        begin: Alignment.bottomCenter,
+                        end: Alignment.topCenter,
                       ),
                     ),
                   ),
@@ -125,46 +129,41 @@ class HomeScreen extends ConsumerWidget {
                     padding: const EdgeInsets.all(24),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
+                            color: AppColors.leaf500,
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: const Text(
                             '🌿  Farm to Home',
-                            style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600),
+                            style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         const Text(
                           'Pure Organic\nMoringa & More',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            height: 1.2,
+                            fontSize: 28,
+                            fontWeight: FontWeight.w900,
+                            height: 1.1,
                           ),
-                        ),
-                        const SizedBox(height: 8),
-                        const Text(
-                          'Natural wellness from our farm',
-                          style: TextStyle(color: Colors.white70, fontSize: 13),
                         ),
                         const SizedBox(height: 16),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: AppColors.leaf700,
+                            backgroundColor: AppColors.leaf500,
+                            foregroundColor: Colors.white,
                             minimumSize: Size.zero,
-                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                            elevation: 0,
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                            elevation: 4,
                           ),
                           onPressed: () => context.go('/shop'),
-                          child: const Text('Shop Now', style: TextStyle(fontWeight: FontWeight.w700)),
+                          child: const Text('Shop Now', style: TextStyle(fontWeight: FontWeight.bold)),
                         ),
                       ],
                     ),
@@ -213,24 +212,24 @@ class HomeScreen extends ConsumerWidget {
                     child: Row(
                       children: [
                         _CategoryChip(
-                          label: 'Moringa',
-                          emoji: '🌿',
-                          onTap: () => context.go('/shop?category=Moringa'),
+                          label: 'Powders',
+                          emoji: '🍃',
+                          onTap: () => context.go('/shop?category=Powder'),
                         ),
                         _CategoryChip(
-                          label: 'Namkeen',
-                          emoji: '🥜',
-                          onTap: () => context.go('/shop?category=Namkeen'),
+                          label: 'Supplements',
+                          emoji: '💊',
+                          onTap: () => context.go('/shop?category=Capsule'),
                         ),
                         _CategoryChip(
-                          label: 'Sweets',
-                          emoji: '🍬',
-                          onTap: () => context.go('/sawamani'),
+                          label: 'Oils & Care',
+                          emoji: '🧴',
+                          onTap: () => context.go('/shop?category=Oil'),
                         ),
                         _CategoryChip(
-                          label: 'Gift Boxes',
-                          emoji: '🎁',
-                          onTap: () => context.go('/shop?category=Boxes'),
+                          label: 'Tea & Wellness',
+                          emoji: '☕',
+                          onTap: () => context.go('/shop?category=Tea'),
                         ),
                       ],
                     ),
@@ -314,33 +313,41 @@ class HomeScreen extends ConsumerWidget {
               margin: const EdgeInsets.fromLTRB(16, 32, 16, 0),
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppColors.leaf50, AppColors.leaf100],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+                color: AppColors.leaf50,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: AppColors.leaf100),
+                image: const DecorationImage(
+                  image: AssetImage('assets/images/farms-moringa-tree.png'),
+                  fit: BoxFit.cover,
+                  opacity: 0.1,
                 ),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.leaf200),
               ),
               child: Column(
                 children: [
-                  const Text('🌾', style: TextStyle(fontSize: 40)),
-                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Text('🌾', style: TextStyle(fontSize: 32)),
+                  ),
+                  const SizedBox(height: 16),
                   const Text(
                     'From Our Farms',
                     style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
                       color: AppColors.leaf800,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 12),
                   const Text(
-                    'All NexaGrow products are sourced directly from our organic farms. No middlemen, no compromises.',
+                    'All Nexa Grow Farms products are sourced directly from our organic farms. No middlemen, no compromises.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.leaf700, fontSize: 13, height: 1.5),
+                    style: TextStyle(color: AppColors.leaf700, fontSize: 14, height: 1.6),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 24),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -358,6 +365,27 @@ class HomeScreen extends ConsumerWidget {
 
           const SliverToBoxAdapter(child: SizedBox(height: 100)),
         ],
+      ),
+    );
+  }
+}
+
+class _MarqueeText extends StatelessWidget {
+  final String text;
+  const _MarqueeText({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 32),
+      child: Text(
+        text,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+          letterSpacing: 0.5,
+        ),
       ),
     );
   }
@@ -408,22 +436,29 @@ class _CategoryChip extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.only(right: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        margin: const EdgeInsets.only(right: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         decoration: BoxDecoration(
-          color: AppColors.leaf100,
-          borderRadius: BorderRadius.circular(12),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(30),
           border: Border.all(color: AppColors.leaf200),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.leaf200.withOpacity(0.3),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Row(
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 16)),
-            const SizedBox(width: 8),
+            Text(emoji, style: const TextStyle(fontSize: 18)),
+            const SizedBox(width: 10),
             Text(
               label,
               style: const TextStyle(
                 color: AppColors.leaf800,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.bold,
                 fontSize: 13,
               ),
             ),
@@ -441,10 +476,17 @@ class _FarmBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: AppColors.leaf500,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.leaf500.withOpacity(0.3),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Text(
         label,
@@ -452,8 +494,9 @@ class _FarmBadge extends StatelessWidget {
         style: const TextStyle(
           color: Colors.white,
           fontSize: 10,
-          fontWeight: FontWeight.w700,
-          height: 1.3,
+          fontWeight: FontWeight.w900,
+          height: 1.2,
+          letterSpacing: 0.5,
         ),
       ),
     );

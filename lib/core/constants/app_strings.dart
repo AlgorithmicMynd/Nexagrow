@@ -1,6 +1,6 @@
 class AppStrings {
   // App
-  static const appName = 'NexaGrow';
+  static const appName = 'Nexa Grow Farms';
   static const tagline = 'Organic Moringa & Wellness';
 
   // Auth
@@ -10,6 +10,9 @@ class AppStrings {
   static const email = 'Email';
   static const password = 'Password';
   static const name = 'Full Name';
+  static const phoneNumber = 'Phone Number';
+  static const birthdate = 'Date of Birth';
+  static const gender = 'Gender';
   static const forgotPassword = 'Forgot Password?';
   static const loginWithGoogle = 'Continue with Google';
   static const alreadyHaveAccount = 'Already have an account? Login';

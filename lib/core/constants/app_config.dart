@@ -38,7 +38,7 @@ class AppConfig {
     defaultValue: 'https://your-nexagrow-domain.com',
   );
 
-  static const appName = 'NexaGrow';
+  static const appName = 'Nexa Grow Farms';
   static const appVersion = '1.0.0';
   static const freeShippingThreshold = 1000.0;
   static const shippingCost = 59.0;

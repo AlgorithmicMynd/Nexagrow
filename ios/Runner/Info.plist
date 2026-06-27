@@ -1,117 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict>
-	<!-- App identity -->
-	<key>CFBundleDevelopmentRegion</key>
-	<string>$(DEVELOPMENT_LANGUAGE)</string>
-	<key>CFBundleDisplayName</key>
-	<string>NexaGrow</string>
-	<key>CFBundleExecutable</key>
-	<string>$(EXECUTABLE_NAME)</string>
-	<key>CFBundleIdentifier</key>
-	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
-	<key>CFBundleName</key>
-	<string>nexagrow</string>
-	<key>CFBundlePackageType</key>
-	<string>APPL</string>
-	<key>CFBundleShortVersionString</key>
-	<string>$(FLUTTER_BUILD_NAME)</string>
-	<key>CFBundleSignature</key>
-	<string>????</string>
-	<key>CFBundleVersion</key>
-	<string>$(FLUTTER_BUILD_NUMBER)</string>
-
-	<!-- Orientations (iPhone) -->
-	<key>UISupportedInterfaceOrientations</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-	<!-- Orientations (iPad) -->
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-
-	<!-- Status bar -->
-	<key>UIStatusBarHidden</key>
-	<false/>
-	<key>UIViewControllerBasedStatusBarAppearance</key>
-	<false/>
-
-	<!-- Launch storyboard -->
-	<key>UILaunchStoryboardName</key>
-	<string>LaunchScreen</string>
-	<key>UIMainStoryboardFile</key>
-	<string>Main</string>
-
-	<!-- ─── Privacy Permissions ──────────────────────────────────────────── -->
-	<!-- Camera — for profile photo / product image upload -->
-	<key>NSCameraUsageDescription</key>
-	<string>NexaGrow uses your camera to let you upload a profile photo.</string>
-
-	<!-- Photo Library — for picking images from the gallery -->
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>NexaGrow needs access to your photo library so you can select images.</string>
-
-	<!-- Photo Library Add — for saving images -->
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>NexaGrow may save images to your photo library.</string>
-
-	<!-- Location — for address auto-fill during checkout (optional) -->
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>NexaGrow uses your location to auto-fill your delivery address.</string>
-
-	<!-- Face ID — for biometric authentication (optional future feature) -->
-	<key>NSFaceIDUsageDescription</key>
-	<string>NexaGrow uses Face ID to sign you in quickly and securely.</string>
-
-	<!-- ─── URL Schemes ───────────────────────────────────────────────────── -->
-	<!-- Cognito OAuth & Razorpay deep links use the custom scheme com.nexagrow.app -->
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>com.nexagrow.app</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
+	<dict>
+		<!-- App identity -->
+		<key>CFBundleDevelopmentRegion</key>
+		<string>$(DEVELOPMENT_LANGUAGE)</string>
+		<key>CFBundleDisplayName</key>
+		<string>NexaGrow</string>
+		<key>CFBundleExecutable</key>
+		<string>$(EXECUTABLE_NAME)</string>
+		<key>CFBundleIdentifier</key>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+		<key>CFBundleInfoDictionaryVersion</key>
+		<string>6.0</string>
+		<key>CFBundleName</key>
+		<string>nexagrow</string>
+		<key>CFBundlePackageType</key>
+		<string>APPL</string>
+		<key>CFBundleShortVersionString</key>
+		<string>$(FLUTTER_BUILD_NAME)</string>
+		<key>CFBundleSignature</key>
+		<string>????</string>
+		<key>CFBundleVersion</key>
+		<string>$(FLUTTER_BUILD_NUMBER)</string>
+		<!-- Orientations (iPhone) -->
+		<key>UISupportedInterfaceOrientations</key>
+		<array>
+			<string>UIInterfaceOrientationPortrait</string>
+			<string>UIInterfaceOrientationLandscapeLeft</string>
+			<string>UIInterfaceOrientationLandscapeRight</string>
+		</array>
+		<!-- Orientations (iPad) -->
+		<key>UISupportedInterfaceOrientations~ipad</key>
+		<array>
+			<string>UIInterfaceOrientationPortrait</string>
+			<string>UIInterfaceOrientationPortraitUpsideDown</string>
+			<string>UIInterfaceOrientationLandscapeLeft</string>
+			<string>UIInterfaceOrientationLandscapeRight</string>
+		</array>
+		<!-- Status bar -->
+		<key>UIStatusBarHidden</key>
+		<true/>
+		<key>UIViewControllerBasedStatusBarAppearance</key>
+		<false/>
+		<!-- Launch storyboard -->
+		<key>UILaunchStoryboardName</key>
+		<string>LaunchScreen</string>
+		<key>UIMainStoryboardFile</key>
+		<string>Main</string>
+		<!-- ─── Privacy Permissions ──────────────────────────────────────────── -->
+		<!-- Camera — for profile photo / product image upload -->
+		<key>NSCameraUsageDescription</key>
+		<string>NexaGrow uses your camera to let you upload a profile photo.</string>
+		<!-- Photo Library — for picking images from the gallery -->
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>NexaGrow needs access to your photo library so you can select images.</string>
+		<!-- Photo Library Add — for saving images -->
+		<key>NSPhotoLibraryAddUsageDescription</key>
+		<string>NexaGrow may save images to your photo library.</string>
+		<!-- Location — for address auto-fill during checkout (optional) -->
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>NexaGrow uses your location to auto-fill your delivery address.</string>
+		<!-- Face ID — for biometric authentication (optional future feature) -->
+		<key>NSFaceIDUsageDescription</key>
+		<string>NexaGrow uses Face ID to sign you in quickly and securely.</string>
+		<!-- ─── URL Schemes ───────────────────────────────────────────────────── -->
+		<!-- Cognito OAuth & Razorpay deep links use the custom scheme com.nexagrow.app -->
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLName</key>
 				<string>com.nexagrow.app</string>
-			</array>
-		</dict>
-	</array>
-
-	<!-- ─── Associated Domains (for Universal Links) ──────────────────────── -->
-	<!-- Uncomment and configure in Xcode Signing & Capabilities after you have a paid Apple Developer account -->
-	<!-- <key>com.apple.developer.associated-domains</key>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.nexagrow.app</string>
+				</array>
+			</dict>
+		</array>
+		<!-- ─── Associated Domains (for Universal Links) ──────────────────────── -->
+		<!-- Uncomment and configure in Xcode Signing & Capabilities after you have a paid Apple Developer account -->
+		<!-- <key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:your-nexagrow-website.vercel.app</string>
 	</array> -->
-
-	<!-- ─── Queried URL Schemes ───────────────────────────────────────────── -->
-	<!-- Needed to open external URLs (Razorpay, UPI apps, etc.) -->
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>https</string>
-		<string>http</string>
-		<string>upi</string>
-		<string>phonepe</string>
-		<string>gpay</string>
-		<string>paytmmp</string>
-	</array>
-
-	<!-- Flutter-specific -->
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
-	<key>UIApplicationSupportsIndirectInputEvents</key>
-	<true/>
-</dict>
+		<!-- ─── Queried URL Schemes ───────────────────────────────────────────── -->
+		<!-- Needed to open external URLs (Razorpay, UPI apps, etc.) -->
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>https</string>
+			<string>http</string>
+			<string>upi</string>
+			<string>phonepe</string>
+			<string>gpay</string>
+			<string>paytmmp</string>
+		</array>
+		<!-- Flutter-specific -->
+		<key>CADisableMinimumFrameDurationOnPhone</key>
+		<true/>
+		<key>UIApplicationSupportsIndirectInputEvents</key>
+		<true/>
+	</dict>
 </plist>

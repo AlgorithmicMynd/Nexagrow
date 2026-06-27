@@ -12,8 +12,8 @@ const amplifyconfig = '''{
         "Version": "0.1.0",
         "CognitoUserPool": {
           "Default": {
-            "PoolId": "ap-south-1_xGbsDA2Dk",
-            "AppClientId": "33qf8ljve0snir90aoa788vs2",
+            "PoolId": "ap-south-1_hTXNQ1uXB",
+            "AppClientId": "4tkpc92mcg70mbqav4nfemvib8",
             "Region": "ap-south-1"
           }
         },

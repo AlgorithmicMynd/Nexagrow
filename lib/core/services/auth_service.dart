@@ -5,17 +5,23 @@ class AuthService {
   static Future<SignInResult> signInWithEmail(String email, String password) =>
       Amplify.Auth.signIn(username: email.toLowerCase().trim(), password: password);
 
-  static Future<SignUpResult> signUpWithEmail(
-    String email,
-    String password,
-    String name,
-  ) =>
+  static Future<SignUpResult> signUpWithEmail({
+    required String email,
+    required String password,
+    required String name,
+    required String phoneNumber,
+    required String birthdate,
+    required String gender,
+  }) =>
       Amplify.Auth.signUp(
         username: email.toLowerCase().trim(),
         password: password,
         options: SignUpOptions(userAttributes: {
           CognitoUserAttributeKey.email: email.toLowerCase().trim(),
           CognitoUserAttributeKey.name: name,
+          CognitoUserAttributeKey.phoneNumber: phoneNumber,
+          CognitoUserAttributeKey.birthdate: birthdate,
+          CognitoUserAttributeKey.gender: gender,
         }),
       );
 
