@@ -38,8 +38,7 @@ class OrderService {
     await ApiService.patch('/api/orders', body: {'orderId': orderId});
   }
 
-  static Future<Map<String, dynamic>> createRazorpayOrder(
-      double amount) async {
+  static Future<Map<String, dynamic>> createRazorpayOrder(double amount) async {
     return ApiService.post('/api/razorpay/create-order',
         body: {'amount': amount});
   }

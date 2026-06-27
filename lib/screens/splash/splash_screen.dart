@@ -24,13 +24,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       vsync: this,
       duration: const Duration(milliseconds: 1500),
     );
-    
+
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.6, curve: Curves.easeIn)),
+      CurvedAnimation(
+          parent: _controller,
+          curve: const Interval(0.0, 0.6, curve: Curves.easeIn)),
     );
-    
+
     _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.8, curve: Curves.easeOutBack)),
+      CurvedAnimation(
+          parent: _controller,
+          curve: const Interval(0.0, 0.8, curve: Curves.easeOutBack)),
     );
 
     _controller.forward();
@@ -67,7 +71,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
               color: Colors.black.withOpacity(0.3),
             ),
           ),
-          
+
           Center(
             child: FadeTransition(
               opacity: _fadeAnimation,
@@ -80,7 +84,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                     Image.asset(
                       'assets/images/app_icon.png',
                       width: 200,
-                      color: Colors.white, // Tinting to white for contrast
                     ),
                     const SizedBox(height: 24),
                     const CircularProgressIndicator(
@@ -92,7 +95,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
               ),
             ),
           ),
-          
+
           Positioned(
             bottom: 40,
             left: 0,
@@ -114,4 +117,3 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     );
   }
 }
-

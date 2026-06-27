@@ -53,26 +53,40 @@ class CartNotifier extends StateNotifier<AsyncValue<List<CartItem>>> {
   void refresh() => _load();
 }
 
-final cartNotifierProvider = StateNotifierProvider.autoDispose<CartNotifier, AsyncValue<List<CartItem>>>((ref) => CartNotifier());
+final cartNotifierProvider =
+    StateNotifierProvider.autoDispose<CartNotifier, AsyncValue<List<CartItem>>>(
+        (ref) => CartNotifier());
 
 final cartTotalsProvider = Provider.autoDispose<Map<String, double>>((ref) {
   final cartState = ref.watch(cartNotifierProvider);
   return cartState.when(
     data: (items) {
       final subtotal = items.fold(0.0, (sum, item) => sum + item.itemTotal);
-      final shippingCost = subtotal >= AppConfig.freeShippingThreshold ? 0.0 : AppConfig.shippingCost;
+      final shippingCost = subtotal >= AppConfig.freeShippingThreshold
+          ? 0.0
+          : AppConfig.shippingCost;
       final tax = items.fold(0.0, (sum, item) {
         final gst = (item.product?.gstPercentage ?? 18) / 100;
         return sum + (item.itemTotal * gst);
       });
-      return {'subtotal': subtotal, 'shippingCost': shippingCost, 'tax': tax, 'totalAmount': subtotal + shippingCost + tax};
+      return {
+        'subtotal': subtotal,
+        'shippingCost': shippingCost,
+        'tax': tax,
+        'totalAmount': subtotal + shippingCost + tax
+      };
     },
-    loading: () => {'subtotal': 0, 'shippingCost': 0, 'tax': 0, 'totalAmount': 0},
-    error: (_, __) => {'subtotal': 0, 'shippingCost': 0, 'tax': 0, 'totalAmount': 0},
+    loading: () =>
+        {'subtotal': 0, 'shippingCost': 0, 'tax': 0, 'totalAmount': 0},
+    error: (_, __) =>
+        {'subtotal': 0, 'shippingCost': 0, 'tax': 0, 'totalAmount': 0},
   );
 });
 
 final cartItemCountProvider = Provider.autoDispose<int>((ref) {
   final cartState = ref.watch(cartNotifierProvider);
-  return cartState.when(data: (items) => items.fold(0, (sum, item) => sum + item.quantity), loading: () => 0, error: (_, __) => 0);
+  return cartState.when(
+      data: (items) => items.fold(0, (sum, item) => sum + item.quantity),
+      loading: () => 0,
+      error: (_, __) => 0);
 });

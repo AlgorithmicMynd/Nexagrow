@@ -11,10 +11,14 @@ import '../../providers/cart_provider.dart';
 
 // ── Providers ────────────────────────────────────────────────────────────────
 
-final wishlistIdsProvider = StateNotifierProvider<WishlistNotifier, AsyncValue<List<String>>>((ref) => WishlistNotifier());
+final wishlistIdsProvider =
+    StateNotifierProvider<WishlistNotifier, AsyncValue<List<String>>>(
+        (ref) => WishlistNotifier());
 
 class WishlistNotifier extends StateNotifier<AsyncValue<List<String>>> {
-  WishlistNotifier() : super(const AsyncValue.loading()) { _load(); }
+  WishlistNotifier() : super(const AsyncValue.loading()) {
+    _load();
+  }
 
   Future<void> _load() async {
     state = const AsyncValue.loading();
@@ -34,7 +38,8 @@ class WishlistNotifier extends StateNotifier<AsyncValue<List<String>>> {
   void refresh() => _load();
 }
 
-final wishlistProductsProvider = FutureProvider.autoDispose<List<Product>>((ref) async {
+final wishlistProductsProvider =
+    FutureProvider.autoDispose<List<Product>>((ref) async {
   final idsAsync = ref.watch(wishlistIdsProvider);
   final ids = idsAsync.value ?? [];
   if (ids.isEmpty) return [];
@@ -45,7 +50,10 @@ final wishlistProductsProvider = FutureProvider.autoDispose<List<Product>>((ref)
     for (final table in ['products', 'namkeen', 'boxes']) {
       try {
         final p = await ProductService.getProductById(id, table);
-        if (p != null) { results.add(p); break; }
+        if (p != null) {
+          results.add(p);
+          break;
+        }
       } catch (_) {}
     }
   }
@@ -80,18 +88,26 @@ class WishlistScreen extends ConsumerWidget {
                     title: const Text('Clear Wishlist'),
                     content: const Text('Remove all saved items?'),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-                      TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Clear', style: TextStyle(color: AppColors.error))),
+                      TextButton(
+                          onPressed: () => Navigator.pop(context, false),
+                          child: const Text('Cancel')),
+                      TextButton(
+                          onPressed: () => Navigator.pop(context, true),
+                          child: const Text('Clear',
+                              style: TextStyle(color: AppColors.error))),
                     ],
                   ),
                 );
                 if (confirm == true) {
                   final ids = ref.read(wishlistIdsProvider).value ?? [];
-                  for (final id in ids) { await WishlistService.removeFromWishlist(id); }
+                  for (final id in ids) {
+                    await WishlistService.removeFromWishlist(id);
+                  }
                   ref.read(wishlistIdsProvider.notifier).refresh();
                 }
               },
-              child: const Text('Clear all', style: TextStyle(color: AppColors.error, fontSize: 13)),
+              child: const Text('Clear all',
+                  style: TextStyle(color: AppColors.error, fontSize: 13)),
             ),
         ],
       ),
@@ -99,19 +115,29 @@ class WishlistScreen extends ConsumerWidget {
         data: (ids) {
           if (ids.isEmpty) {
             return Center(
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                const Icon(Icons.favorite_border_rounded, size: 80, color: AppColors.leaf300),
-                const SizedBox(height: 16),
-                const Text('Your wishlist is empty', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
-                const SizedBox(height: 8),
-                const Text('Save items you love to find them easily later', style: TextStyle(color: AppColors.textLight, fontSize: 14), textAlign: TextAlign.center),
-                const SizedBox(height: 28),
-                ElevatedButton.icon(
-                  onPressed: () => context.go('/shop'),
-                  icon: const Icon(Icons.shopping_bag_outlined, size: 18),
-                  label: const Text(AppStrings.continueShopping),
-                ),
-              ]),
+              child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.favorite_border_rounded,
+                        size: 80, color: AppColors.leaf300),
+                    const SizedBox(height: 16),
+                    const Text('Your wishlist is empty',
+                        style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textSecondary)),
+                    const SizedBox(height: 8),
+                    const Text('Save items you love to find them easily later',
+                        style:
+                            TextStyle(color: AppColors.textLight, fontSize: 14),
+                        textAlign: TextAlign.center),
+                    const SizedBox(height: 28),
+                    ElevatedButton.icon(
+                      onPressed: () => context.go('/shop'),
+                      icon: const Icon(Icons.shopping_bag_outlined, size: 18),
+                      label: const Text(AppStrings.continueShopping),
+                    ),
+                  ]),
             );
           }
 
@@ -127,7 +153,9 @@ class WishlistScreen extends ConsumerWidget {
               itemCount: products.length,
               itemBuilder: (_, i) => _WishlistCard(
                 product: products[i],
-                onRemove: () => ref.read(wishlistIdsProvider.notifier).remove(products[i].id),
+                onRemove: () => ref
+                    .read(wishlistIdsProvider.notifier)
+                    .remove(products[i].id),
               ),
             ),
             loading: () => const Center(child: CircularProgressIndicator()),
@@ -163,17 +191,23 @@ class _WishlistCard extends ConsumerWidget {
               fit: StackFit.expand,
               children: [
                 product.image != null
-                    ? CachedNetworkImage(imageUrl: product.image!, fit: BoxFit.cover, errorWidget: (_, __, ___) => _placeholder())
+                    ? CachedNetworkImage(
+                        imageUrl: product.image!,
+                        fit: BoxFit.cover,
+                        errorWidget: (_, __, ___) => _placeholder())
                     : _placeholder(),
                 // Remove from wishlist button
                 Positioned(
-                  top: 6, right: 6,
+                  top: 6,
+                  right: 6,
                   child: GestureDetector(
                     onTap: onRemove,
                     child: Container(
                       padding: const EdgeInsets.all(6),
-                      decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                      child: const Icon(Icons.favorite_rounded, color: Colors.red, size: 18),
+                      decoration: const BoxDecoration(
+                          color: Colors.white, shape: BoxShape.circle),
+                      child: const Icon(Icons.favorite_rounded,
+                          color: Colors.red, size: 18),
                     ),
                   ),
                 ),
@@ -186,12 +220,23 @@ class _WishlistCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(product.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13), maxLines: 2, overflow: TextOverflow.ellipsis),
-                if (label.isNotEmpty) Text(label, style: const TextStyle(fontSize: 11, color: AppColors.textLight)),
+                Text(product.name,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w600, fontSize: 13),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis),
+                if (label.isNotEmpty)
+                  Text(label,
+                      style: const TextStyle(
+                          fontSize: 11, color: AppColors.textLight)),
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    Text('₹${price.toStringAsFixed(0)}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.primary)),
+                    Text('₹${price.toStringAsFixed(0)}',
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: AppColors.primary)),
                     const Spacer(),
                     _AddToCartButton(product: product, ref: ref),
                   ],
@@ -204,7 +249,10 @@ class _WishlistCard extends ConsumerWidget {
     );
   }
 
-  Widget _placeholder() => Container(color: AppColors.leaf50, child: const Icon(Icons.eco_outlined, color: AppColors.leaf300, size: 48));
+  Widget _placeholder() => Container(
+      color: AppColors.leaf50,
+      child:
+          const Icon(Icons.eco_outlined, color: AppColors.leaf300, size: 48));
 }
 
 class _AddToCartButton extends StatefulWidget {
@@ -224,26 +272,40 @@ class _AddToCartButtonState extends State<_AddToCartButton> {
     return SizedBox(
       height: 30,
       child: _loading
-          ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+          ? const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2))
           : IconButton(
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
-              icon: const Icon(Icons.add_shopping_cart_outlined, size: 18, color: AppColors.primary),
+              icon: const Icon(Icons.add_shopping_cart_outlined,
+                  size: 18, color: AppColors.primary),
               onPressed: () async {
                 setState(() => _loading = true);
                 try {
-                  final pricing = widget.product.pricing.isNotEmpty ? widget.product.pricing.first : null;
-                  await widget.ref.read(cartNotifierProvider.notifier).addToCart(
-                    productId: widget.product.id,
-                    productTable: widget.product.productTable,
-                    quantity: 1,
-                    selectedPricing: pricing,
-                  );
+                  final pricing = widget.product.pricing.isNotEmpty
+                      ? widget.product.pricing.first
+                      : null;
+                  await widget.ref
+                      .read(cartNotifierProvider.notifier)
+                      .addToCart(
+                        productId: widget.product.id,
+                        productTable: widget.product.productTable,
+                        quantity: 1,
+                        selectedPricing: pricing,
+                      );
                   if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Added to cart'), backgroundColor: AppColors.success, duration: Duration(seconds: 2)));
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                        content: Text('Added to cart'),
+                        backgroundColor: AppColors.success,
+                        duration: Duration(seconds: 2)));
                   }
                 } catch (e) {
-                  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e'), backgroundColor: AppColors.error));
+                  if (context.mounted)
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                        content: Text('Error: $e'),
+                        backgroundColor: AppColors.error));
                 } finally {
                   if (mounted) setState(() => _loading = false);
                 }

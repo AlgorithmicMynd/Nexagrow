@@ -26,7 +26,8 @@ class OrderItem {
         productName: json['product_name'] as String,
         productImage: json['product_image'] as String?,
         quantity: (json['quantity'] as num).toInt(),
-        selectedPricing: Map<String, dynamic>.from(json['selected_pricing'] ?? {}),
+        selectedPricing:
+            Map<String, dynamic>.from(json['selected_pricing'] ?? {}),
         itemTotal: (json['item_total'] as num).toDouble(),
       );
 }
@@ -74,14 +75,19 @@ class AppOrder {
 
   factory AppOrder.fromJson(Map<String, dynamic> json) {
     final itemsRaw = json['order_items'];
-    final List<OrderItem> items = itemsRaw is List ? itemsRaw.map((e) => OrderItem.fromJson(Map<String, dynamic>.from(e))).toList() : [];
+    final List<OrderItem> items = itemsRaw is List
+        ? itemsRaw
+            .map((e) => OrderItem.fromJson(Map<String, dynamic>.from(e)))
+            .toList()
+        : [];
 
     return AppOrder(
       id: json['id'] as String,
       orderId: json['order_id'] as String,
       userId: json['user_id'] as String,
       userEmail: json['user_email'] as String,
-      shippingAddress: Map<String, dynamic>.from(json['shipping_address'] ?? {}),
+      shippingAddress:
+          Map<String, dynamic>.from(json['shipping_address'] ?? {}),
       orderStatus: json['order_status'] as String,
       paymentStatus: json['payment_status'] as String,
       paymentMethod: json['payment_method'] as String,

@@ -49,7 +49,7 @@ class HomeScreen extends ConsumerWidget {
             elevation: 0,
             leading: Padding(
               padding: const EdgeInsets.only(left: 16),
-              child: Image.asset('assets/images/NG.png', color: AppColors.leaf600),
+              child: Image.asset('assets/images/NG.png'),
             ),
             leadingWidth: 46,
             title: RichText(
@@ -78,11 +78,13 @@ class HomeScreen extends ConsumerWidget {
             ),
             actions: [
               IconButton(
-                icon: const Icon(Icons.search_outlined, color: AppColors.leaf800, size: 22),
+                icon: const Icon(Icons.search_outlined,
+                    color: AppColors.leaf800, size: 22),
                 onPressed: () => context.go('/search'),
               ),
               IconButton(
-                icon: const Icon(Icons.favorite_border, color: AppColors.leaf800, size: 22),
+                icon: const Icon(Icons.favorite_border,
+                    color: AppColors.leaf800, size: 22),
                 onPressed: () => context.go('/wishlist'),
               ),
               const SizedBox(width: 8),
@@ -132,14 +134,18 @@ class HomeScreen extends ConsumerWidget {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
                             color: AppColors.leaf500,
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: const Text(
                             '🌿  Farm to Home',
-                            style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -158,12 +164,15 @@ class HomeScreen extends ConsumerWidget {
                             backgroundColor: AppColors.leaf500,
                             foregroundColor: Colors.white,
                             minimumSize: Size.zero,
-                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 24, vertical: 12),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(30)),
                             elevation: 4,
                           ),
                           onPressed: () => context.go('/shop'),
-                          child: const Text('Shop Now', style: TextStyle(fontWeight: FontWeight.bold)),
+                          child: const Text('Shop Now',
+                              style: TextStyle(fontWeight: FontWeight.bold)),
                         ),
                       ],
                     ),
@@ -179,13 +188,24 @@ class HomeScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
               child: Row(
                 children: [
-                  Expanded(child: _BenefitItem(icon: Icons.eco_outlined, label: '100%\nOrganic')),
+                  Expanded(
+                      child: _BenefitItem(
+                          icon: Icons.eco_outlined, label: '100%\nOrganic')),
                   const SizedBox(width: 8),
-                  Expanded(child: _BenefitItem(icon: Icons.local_shipping_outlined, label: 'Farm\nto Home')),
+                  Expanded(
+                      child: _BenefitItem(
+                          icon: Icons.local_shipping_outlined,
+                          label: 'Farm\nto Home')),
                   const SizedBox(width: 8),
-                  Expanded(child: _BenefitItem(icon: Icons.no_food_outlined, label: 'No\nPreservatives')),
+                  Expanded(
+                      child: _BenefitItem(
+                          icon: Icons.no_food_outlined,
+                          label: 'No\nPreservatives')),
                   const SizedBox(width: 8),
-                  Expanded(child: _BenefitItem(icon: Icons.favorite_border, label: 'Rich in\nNutrients')),
+                  Expanded(
+                      child: _BenefitItem(
+                          icon: Icons.favorite_border,
+                          label: 'Rich in\nNutrients')),
                 ],
               ),
             ),
@@ -258,10 +278,12 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   TextButton(
                     onPressed: () => context.go('/shop'),
-                    style: TextButton.styleFrom(foregroundColor: AppColors.leaf600),
+                    style: TextButton.styleFrom(
+                        foregroundColor: AppColors.leaf600),
                     child: const Text(
                       'View All',
-                      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                      style:
+                          TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                     ),
                   ),
                 ],
@@ -345,7 +367,8 @@ class HomeScreen extends ConsumerWidget {
                   const Text(
                     'All Nexa Grow Farms products are sourced directly from our organic farms. No middlemen, no compromises.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.leaf700, fontSize: 14, height: 1.6),
+                    style: TextStyle(
+                        color: AppColors.leaf700, fontSize: 14, height: 1.6),
                   ),
                   const SizedBox(height: 24),
                   Row(
@@ -429,7 +452,8 @@ class _CategoryChip extends StatelessWidget {
   final String label;
   final String emoji;
   final VoidCallback onTap;
-  const _CategoryChip({required this.label, required this.emoji, required this.onTap});
+  const _CategoryChip(
+      {required this.label, required this.emoji, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

@@ -22,7 +22,8 @@ class CartItem {
   factory CartItem.fromJson(Map<String, dynamic> json) {
     PricingOption? pricing;
     if (json['selected_pricing'] != null) {
-      pricing = PricingOption.fromJson(Map<String, dynamic>.from(json['selected_pricing']));
+      pricing = PricingOption.fromJson(
+          Map<String, dynamic>.from(json['selected_pricing']));
     }
     return CartItem(
       id: json['id'] as String,
@@ -37,8 +38,12 @@ class CartItem {
   double get unitPrice => selectedPricing?.price ?? product?.startingPrice ?? 0;
   double get itemTotal => unitPrice * quantity;
 
-  CartItem copyWith({int? quantity, PricingOption? selectedPricing}) => CartItem(
-        id: id, userId: userId, productId: productId, productTable: productTable,
+  CartItem copyWith({int? quantity, PricingOption? selectedPricing}) =>
+      CartItem(
+        id: id,
+        userId: userId,
+        productId: productId,
+        productTable: productTable,
         quantity: quantity ?? this.quantity,
         selectedPricing: selectedPricing ?? this.selectedPricing,
         product: product,

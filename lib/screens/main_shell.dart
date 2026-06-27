@@ -11,7 +11,8 @@ class MainShell extends ConsumerWidget {
 
   int _locationToIndex(BuildContext context) {
     final location = GoRouterState.of(context).matchedLocation;
-    if (location.startsWith('/shop') || location.startsWith('/product')) return 1;
+    if (location.startsWith('/shop') || location.startsWith('/product'))
+      return 1;
     if (location.startsWith('/cart')) return 2;
     if (location.startsWith('/orders')) return 3;
     if (location.startsWith('/profile')) return 4;
@@ -29,23 +30,44 @@ class MainShell extends ConsumerWidget {
         currentIndex: currentIndex,
         onTap: (i) {
           switch (i) {
-            case 0: context.go('/');
-            case 1: context.go('/shop');
-            case 2: context.go('/cart');
-            case 3: context.go('/orders');
-            case 4: context.go('/profile');
+            case 0:
+              context.go('/');
+            case 1:
+              context.go('/shop');
+            case 2:
+              context.go('/cart');
+            case 3:
+              context.go('/orders');
+            case 4:
+              context.go('/profile');
           }
         },
         items: [
-          const BottomNavigationBarItem(icon: Icon(Icons.home_outlined), activeIcon: Icon(Icons.home), label: AppStrings.home),
-          const BottomNavigationBarItem(icon: Icon(Icons.storefront_outlined), activeIcon: Icon(Icons.storefront), label: AppStrings.shop),
+          const BottomNavigationBarItem(
+              icon: Icon(Icons.home_outlined),
+              activeIcon: Icon(Icons.home),
+              label: AppStrings.home),
+          const BottomNavigationBarItem(
+              icon: Icon(Icons.storefront_outlined),
+              activeIcon: Icon(Icons.storefront),
+              label: AppStrings.shop),
           BottomNavigationBarItem(
-            icon: Badge(label: cartCount > 0 ? Text('$cartCount') : null, child: const Icon(Icons.shopping_cart_outlined)),
-            activeIcon: Badge(label: cartCount > 0 ? Text('$cartCount') : null, child: const Icon(Icons.shopping_cart)),
+            icon: Badge(
+                label: cartCount > 0 ? Text('$cartCount') : null,
+                child: const Icon(Icons.shopping_cart_outlined)),
+            activeIcon: Badge(
+                label: cartCount > 0 ? Text('$cartCount') : null,
+                child: const Icon(Icons.shopping_cart)),
             label: AppStrings.cart,
           ),
-          const BottomNavigationBarItem(icon: Icon(Icons.receipt_long_outlined), activeIcon: Icon(Icons.receipt_long), label: AppStrings.orders),
-          const BottomNavigationBarItem(icon: Icon(Icons.person_outline), activeIcon: Icon(Icons.person), label: AppStrings.profile),
+          const BottomNavigationBarItem(
+              icon: Icon(Icons.receipt_long_outlined),
+              activeIcon: Icon(Icons.receipt_long),
+              label: AppStrings.orders),
+          const BottomNavigationBarItem(
+              icon: Icon(Icons.person_outline),
+              activeIcon: Icon(Icons.person),
+              label: AppStrings.profile),
         ],
       ),
     );

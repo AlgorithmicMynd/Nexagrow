@@ -76,16 +76,15 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/app_icon.png"
+  image_path: "assets/images/app_icon_launcher.png"
   adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: "assets/images/app_icon.png"
+  adaptive_icon_foreground: "assets/images/app_icon_launcher.png"
 
 flutter_native_splash:
   background_image: "assets/images/mobile.png"
-  image: "assets/images/app_icon.png"
+  image: "assets/images/app_icon_padded.png"
   android_12:
-    image: "assets/images/app_icon.png"
-    color: "#FAF8F5"
+    image: "assets/images/app_icon_padded.png"
   fullscreen: true
 
 flutter:

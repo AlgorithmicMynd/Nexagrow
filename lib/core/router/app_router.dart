@@ -38,8 +38,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/splash', builder: (_, __) => const SplashScreen()),
       GoRoute(
           path: '/login',
-          builder: (_, state) => LoginScreen(
-              redirectTo: state.uri.queryParameters['redirectTo'])),
+          builder: (_, state) =>
+              LoginScreen(redirectTo: state.uri.queryParameters['redirectTo'])),
       GoRoute(path: '/register', builder: (_, __) => const RegisterScreen()),
       GoRoute(
         path: '/verify-email',
@@ -54,10 +54,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/shop', builder: (_, __) => const ProductListScreen()),
           GoRoute(
               path: '/product/:id',
-              builder: (_, state) => ProductDetailScreen(
-                  productId: state.pathParameters['id']!)),
+              builder: (_, state) =>
+                  ProductDetailScreen(productId: state.pathParameters['id']!)),
           GoRoute(path: '/search', builder: (_, __) => const SearchScreen()),
-          GoRoute(path: '/sawamani', builder: (_, __) => const SawamaniScreen()),
+          GoRoute(
+              path: '/sawamani', builder: (_, __) => const SawamaniScreen()),
           GoRoute(
               path: '/wishlist', builder: (_, __) => const WishlistScreen()),
           GoRoute(path: '/cart', builder: (_, __) => const CartScreen()),
@@ -66,10 +67,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/orders', builder: (_, __) => const OrdersScreen()),
           GoRoute(
               path: '/orders/:id',
-              builder: (_, state) => OrderDetailScreen(
-                  orderId: state.pathParameters['id']!)),
-          GoRoute(
-              path: '/profile', builder: (_, __) => const ProfileScreen()),
+              builder: (_, state) =>
+                  OrderDetailScreen(orderId: state.pathParameters['id']!)),
+          GoRoute(path: '/profile', builder: (_, __) => const ProfileScreen()),
         ],
       ),
     ],

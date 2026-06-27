@@ -4,17 +4,84 @@ import '../../core/services/api_service.dart';
 
 // Static product list matching the web Sawamani collection page
 const _products = [
-  _Sweet(label: 'Mawa Barfi', description: 'Rich and creamy barfi made with pure mawa and cardamom', pricePerKg: 380, totalPrice: 19000, rating: 4.8, emoji: '🟤'),
-  _Sweet(label: 'Mawa Peda', description: 'Traditional rich and creamy peda with roasted nuts', pricePerKg: 380, totalPrice: 19000, rating: 4.4, emoji: '🟠'),
-  _Sweet(label: 'Moong Ladoo', description: 'Traditional ladoo prepared with roasted moong dal and ghee', pricePerKg: 350, totalPrice: 17500, rating: 4.6, emoji: '💛'),
-  _Sweet(label: 'Moong Barfi', description: 'Nutritious and delicious barfi made from yellow moong dal', pricePerKg: 350, totalPrice: 17500, rating: 4.7, emoji: '💛'),
-  _Sweet(label: 'Dilkhushal Barfi', description: 'Special festive barfi with mixed nuts and aromatic spices', pricePerKg: 320, totalPrice: 16000, rating: 4.9, emoji: '🌺'),
-  _Sweet(label: 'Motichoor Ladoo', description: 'Fine textured ladoo made with tiny boondi pearls', pricePerKg: 320, totalPrice: 16000, rating: 4.8, emoji: '🟡'),
-  _Sweet(label: 'Churma', description: 'Traditional Rajasthani sweet made with wheat flour and jaggery', pricePerKg: 240, totalPrice: 12000, rating: 4.5, emoji: '🌾'),
-  _Sweet(label: 'Moti Boondi Ladoo', description: 'Classic ladoo made with large boondi pearls and dry fruits', pricePerKg: 300, totalPrice: 15000, rating: 4.7, emoji: '🟡'),
-  _Sweet(label: 'Barik Boondi Ladoo', description: 'Soft and melt-in-mouth ladoo with fine boondi texture', pricePerKg: 300, totalPrice: 15000, rating: 4.6, emoji: '🟡'),
-  _Sweet(label: 'Besan Barfi', description: 'Aromatic gram flour barfi with pure ghee and cardamom', pricePerKg: 300, totalPrice: 15000, rating: 4.5, emoji: '🟤'),
-  _Sweet(label: 'Besan Ladoo', description: 'Traditional gram flour ladoo with roasted nuts', pricePerKg: 300, totalPrice: 15000, rating: 4.4, emoji: '🟤'),
+  _Sweet(
+      label: 'Mawa Barfi',
+      description: 'Rich and creamy barfi made with pure mawa and cardamom',
+      pricePerKg: 380,
+      totalPrice: 19000,
+      rating: 4.8,
+      emoji: '🟤'),
+  _Sweet(
+      label: 'Mawa Peda',
+      description: 'Traditional rich and creamy peda with roasted nuts',
+      pricePerKg: 380,
+      totalPrice: 19000,
+      rating: 4.4,
+      emoji: '🟠'),
+  _Sweet(
+      label: 'Moong Ladoo',
+      description: 'Traditional ladoo prepared with roasted moong dal and ghee',
+      pricePerKg: 350,
+      totalPrice: 17500,
+      rating: 4.6,
+      emoji: '💛'),
+  _Sweet(
+      label: 'Moong Barfi',
+      description: 'Nutritious and delicious barfi made from yellow moong dal',
+      pricePerKg: 350,
+      totalPrice: 17500,
+      rating: 4.7,
+      emoji: '💛'),
+  _Sweet(
+      label: 'Dilkhushal Barfi',
+      description: 'Special festive barfi with mixed nuts and aromatic spices',
+      pricePerKg: 320,
+      totalPrice: 16000,
+      rating: 4.9,
+      emoji: '🌺'),
+  _Sweet(
+      label: 'Motichoor Ladoo',
+      description: 'Fine textured ladoo made with tiny boondi pearls',
+      pricePerKg: 320,
+      totalPrice: 16000,
+      rating: 4.8,
+      emoji: '🟡'),
+  _Sweet(
+      label: 'Churma',
+      description:
+          'Traditional Rajasthani sweet made with wheat flour and jaggery',
+      pricePerKg: 240,
+      totalPrice: 12000,
+      rating: 4.5,
+      emoji: '🌾'),
+  _Sweet(
+      label: 'Moti Boondi Ladoo',
+      description: 'Classic ladoo made with large boondi pearls and dry fruits',
+      pricePerKg: 300,
+      totalPrice: 15000,
+      rating: 4.7,
+      emoji: '🟡'),
+  _Sweet(
+      label: 'Barik Boondi Ladoo',
+      description: 'Soft and melt-in-mouth ladoo with fine boondi texture',
+      pricePerKg: 300,
+      totalPrice: 15000,
+      rating: 4.6,
+      emoji: '🟡'),
+  _Sweet(
+      label: 'Besan Barfi',
+      description: 'Aromatic gram flour barfi with pure ghee and cardamom',
+      pricePerKg: 300,
+      totalPrice: 15000,
+      rating: 4.5,
+      emoji: '🟤'),
+  _Sweet(
+      label: 'Besan Ladoo',
+      description: 'Traditional gram flour ladoo with roasted nuts',
+      pricePerKg: 300,
+      totalPrice: 15000,
+      rating: 4.4,
+      emoji: '🟤'),
 ];
 
 class _Sweet {
@@ -53,7 +120,11 @@ class SawamaniScreen extends StatelessWidget {
               background: Container(
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Color(0xFFC2410C), Color(0xFFEA580C), Color(0xFFFB923C)],
+                    colors: [
+                      Color(0xFFC2410C),
+                      Color(0xFFEA580C),
+                      Color(0xFFFB923C)
+                    ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -76,7 +147,9 @@ class SawamaniScreen extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           'Traditional sweets, made fresh to order',
-                          style: TextStyle(color: Colors.white.withOpacity(0.85), fontSize: 13),
+                          style: TextStyle(
+                              color: Colors.white.withOpacity(0.85),
+                              fontSize: 13),
                         ),
                       ],
                     ),
@@ -140,14 +213,18 @@ class SawamaniScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   const Text(
                     'Fresh Sweets, Made to Order',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1C1917)),
+                    style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF1C1917)),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 8),
                   const Text(
                     'All our sweets are prepared fresh with premium ingredients and traditional recipes',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.black54, fontSize: 13, height: 1.5),
+                    style: TextStyle(
+                        color: Colors.black54, fontSize: 13, height: 1.5),
                   ),
                   const SizedBox(height: 16),
                   Wrap(
@@ -155,8 +232,11 @@ class SawamaniScreen extends StatelessWidget {
                     runSpacing: 8,
                     alignment: WrapAlignment.center,
                     children: const [
-                      _CtaBadge(dot: Color(0xFF16A34A), text: '100% Pure Ingredients'),
-                      _CtaBadge(dot: Color(0xFFEA580C), text: 'Made Fresh Daily'),
+                      _CtaBadge(
+                          dot: Color(0xFF16A34A),
+                          text: '100% Pure Ingredients'),
+                      _CtaBadge(
+                          dot: Color(0xFFEA580C), text: 'Made Fresh Daily'),
                       _CtaBadge(dot: Color(0xFF2563EB), text: 'Home Delivery'),
                     ],
                   ),
@@ -224,14 +304,18 @@ class _SweetCard extends StatelessWidget {
                       top: 8,
                       left: 8,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
                           color: const Color(0xFFEA580C),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: const Text(
                           'Premium',
-                          style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
@@ -264,11 +348,13 @@ class _SweetCard extends StatelessWidget {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.star, size: 10, color: Color(0xFFFACC15)),
+                          const Icon(Icons.star,
+                              size: 10, color: Color(0xFFFACC15)),
                           const SizedBox(width: 2),
                           Text(
                             sweet.rating.toString(),
-                            style: const TextStyle(fontSize: 10, color: Colors.black54),
+                            style: const TextStyle(
+                                fontSize: 10, color: Colors.black54),
                           ),
                         ],
                       ),
@@ -277,7 +363,8 @@ class _SweetCard extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     sweet.description,
-                    style: const TextStyle(fontSize: 10, color: Colors.black54, height: 1.3),
+                    style: const TextStyle(
+                        fontSize: 10, color: Colors.black54, height: 1.3),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -302,9 +389,11 @@ class _SweetCard extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFEA580C),
                         foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8)),
                         padding: EdgeInsets.zero,
-                        textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                        textStyle: const TextStyle(
+                            fontSize: 11, fontWeight: FontWeight.bold),
                       ),
                       onPressed: onOrderTap,
                       child: const Text('Order Now'),
@@ -372,7 +461,10 @@ class _OrderSheetState extends State<_OrderSheet> {
       setState(() => _error = 'Please select a delivery date');
       return;
     }
-    setState(() { _loading = true; _error = null; });
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
       await ApiService.post('/api/sawamani', body: {
         'name': _nameCtrl.text.trim(),
@@ -380,11 +472,18 @@ class _OrderSheetState extends State<_OrderSheet> {
         'address': _addressCtrl.text.trim(),
         'item': widget.sweet.label,
         'date': _selectedDate!.toIso8601String(),
-        'message': _messageCtrl.text.trim().isEmpty ? null : _messageCtrl.text.trim(),
+        'message':
+            _messageCtrl.text.trim().isEmpty ? null : _messageCtrl.text.trim(),
       });
-      setState(() { _success = true; _loading = false; });
+      setState(() {
+        _success = true;
+        _loading = false;
+      });
     } catch (e) {
-      setState(() { _error = e.toString(); _loading = false; });
+      setState(() {
+        _error = e.toString();
+        _loading = false;
+      });
     }
   }
 
@@ -395,22 +494,25 @@ class _OrderSheetState extends State<_OrderSheet> {
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
-        child: _success ? _SuccessView(onClose: () => Navigator.pop(context)) : _FormView(
-          sweet: widget.sweet,
-          formKey: _formKey,
-          nameCtrl: _nameCtrl,
-          phoneCtrl: _phoneCtrl,
-          addressCtrl: _addressCtrl,
-          messageCtrl: _messageCtrl,
-          selectedDate: _selectedDate,
-          onPickDate: _pickDate,
-          onSubmit: _submit,
-          loading: _loading,
-          error: _error,
-        ),
+        child: _success
+            ? _SuccessView(onClose: () => Navigator.pop(context))
+            : _FormView(
+                sweet: widget.sweet,
+                formKey: _formKey,
+                nameCtrl: _nameCtrl,
+                phoneCtrl: _phoneCtrl,
+                addressCtrl: _addressCtrl,
+                messageCtrl: _messageCtrl,
+                selectedDate: _selectedDate,
+                onPickDate: _pickDate,
+                onSubmit: _submit,
+                loading: _loading,
+                error: _error,
+              ),
       ),
     );
   }
@@ -429,7 +531,10 @@ class _SuccessView extends StatelessWidget {
         const SizedBox(height: 16),
         const Text(
           'Order Placed!',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF1C1917)),
+          style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF1C1917)),
         ),
         const SizedBox(height: 8),
         const Text(
@@ -445,10 +550,12 @@ class _SuccessView extends StatelessWidget {
               backgroundColor: const Color(0xFFEA580C),
               foregroundColor: Colors.white,
               minimumSize: const Size.fromHeight(50),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: onClose,
-            child: const Text('Done', style: TextStyle(fontWeight: FontWeight.bold)),
+            child: const Text('Done',
+                style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ),
       ],
@@ -480,7 +587,8 @@ class _FormView extends StatelessWidget {
     required this.error,
   });
 
-  InputDecoration _inputDecoration(String label, IconData icon) => InputDecoration(
+  InputDecoration _inputDecoration(String label, IconData icon) =>
+      InputDecoration(
         labelText: label,
         prefixIcon: Icon(icon, color: const Color(0xFFEA580C), size: 20),
         filled: true,
@@ -497,7 +605,8 @@ class _FormView extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: Color(0xFFEA580C), width: 2),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       );
 
   @override
@@ -539,8 +648,12 @@ class _FormView extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(sweet.label, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      Text(sweet.description, style: const TextStyle(color: Colors.black54, fontSize: 12)),
+                      Text(sweet.label,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 16)),
+                      Text(sweet.description,
+                          style: const TextStyle(
+                              color: Colors.black54, fontSize: 12)),
                       const SizedBox(height: 4),
                       Text(
                         '₹${sweet.totalPrice ~/ 100}',
@@ -560,7 +673,10 @@ class _FormView extends StatelessWidget {
 
           Text(
             'Order ${sweet.label}',
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1C1917)),
+            style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1C1917)),
           ),
           const SizedBox(height: 4),
           const Text(
@@ -572,7 +688,8 @@ class _FormView extends StatelessWidget {
           TextFormField(
             controller: nameCtrl,
             decoration: _inputDecoration('Full Name', Icons.person_outline),
-            validator: (v) => v == null || v.trim().isEmpty ? 'Name is required' : null,
+            validator: (v) =>
+                v == null || v.trim().isEmpty ? 'Name is required' : null,
           ),
           const SizedBox(height: 14),
 
@@ -580,15 +697,19 @@ class _FormView extends StatelessWidget {
             controller: phoneCtrl,
             keyboardType: TextInputType.phone,
             decoration: _inputDecoration('Phone Number', Icons.phone_outlined),
-            validator: (v) => v == null || v.trim().isEmpty ? 'Phone number is required' : null,
+            validator: (v) => v == null || v.trim().isEmpty
+                ? 'Phone number is required'
+                : null,
           ),
           const SizedBox(height: 14),
 
           TextFormField(
             controller: addressCtrl,
             maxLines: 2,
-            decoration: _inputDecoration('Delivery Address', Icons.location_on_outlined),
-            validator: (v) => v == null || v.trim().isEmpty ? 'Address is required' : null,
+            decoration: _inputDecoration(
+                'Delivery Address', Icons.location_on_outlined),
+            validator: (v) =>
+                v == null || v.trim().isEmpty ? 'Address is required' : null,
           ),
           const SizedBox(height: 14),
 
@@ -601,20 +722,25 @@ class _FormView extends StatelessWidget {
                 color: const Color(0xFFFFF7ED),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: selectedDate != null ? const Color(0xFFEA580C) : const Color(0xFFFFEDD5),
+                  color: selectedDate != null
+                      ? const Color(0xFFEA580C)
+                      : const Color(0xFFFFEDD5),
                   width: selectedDate != null ? 2 : 1,
                 ),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.calendar_today_outlined, color: Color(0xFFEA580C), size: 20),
+                  const Icon(Icons.calendar_today_outlined,
+                      color: Color(0xFFEA580C), size: 20),
                   const SizedBox(width: 12),
                   Text(
                     selectedDate == null
                         ? 'Select Delivery Date *'
                         : '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}',
                     style: TextStyle(
-                      color: selectedDate == null ? Colors.black38 : const Color(0xFF1C1917),
+                      color: selectedDate == null
+                          ? Colors.black38
+                          : const Color(0xFF1C1917),
                       fontSize: 15,
                     ),
                   ),
@@ -627,7 +753,8 @@ class _FormView extends StatelessWidget {
           TextFormField(
             controller: messageCtrl,
             maxLines: 2,
-            decoration: _inputDecoration('Special Instructions (optional)', Icons.note_outlined),
+            decoration: _inputDecoration(
+                'Special Instructions (optional)', Icons.note_outlined),
           ),
           const SizedBox(height: 20),
 
@@ -638,7 +765,9 @@ class _FormView extends StatelessWidget {
                 color: const Color(0xFFFEE2E2),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Text(error!, style: const TextStyle(color: Color(0xFFB91C1C), fontSize: 13)),
+              child: Text(error!,
+                  style:
+                      const TextStyle(color: Color(0xFFB91C1C), fontSize: 13)),
             ),
 
           const SizedBox(height: 8),
@@ -650,12 +779,18 @@ class _FormView extends StatelessWidget {
                 backgroundColor: const Color(0xFFEA580C),
                 foregroundColor: Colors.white,
                 minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
+                textStyle:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               onPressed: loading ? null : onSubmit,
               child: loading
-                  ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                  ? const SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
+                          color: Colors.white, strokeWidth: 2))
                   : const Text('Place Order'),
             ),
           ),
@@ -675,7 +810,10 @@ class _CtaBadge extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(width: 8, height: 8, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
+        Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
         const SizedBox(width: 6),
         Text(text, style: const TextStyle(color: Colors.black54, fontSize: 12)),
       ],

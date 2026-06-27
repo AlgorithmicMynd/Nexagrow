@@ -4,7 +4,11 @@ class PricingOption {
   final double price;
   final String? sizeLabel;
 
-  const PricingOption({required this.quantity, required this.unit, required this.price, this.sizeLabel});
+  const PricingOption(
+      {required this.quantity,
+      required this.unit,
+      required this.price,
+      this.sizeLabel});
 
   factory PricingOption.fromJson(Map<String, dynamic> json) => PricingOption(
         quantity: (json['quantity'] as num).toInt(),
@@ -13,7 +17,12 @@ class PricingOption {
         sizeLabel: json['sizeLabel'] as String?,
       );
 
-  Map<String, dynamic> toJson() => {'quantity': quantity, 'unit': unit, 'price': price, if (sizeLabel != null) 'sizeLabel': sizeLabel};
+  Map<String, dynamic> toJson() => {
+        'quantity': quantity,
+        'unit': unit,
+        'price': price,
+        if (sizeLabel != null) 'sizeLabel': sizeLabel
+      };
 
   String get displayLabel {
     if (sizeLabel != null && sizeLabel!.isNotEmpty) return sizeLabel!;
@@ -48,7 +57,9 @@ class Product {
     final pricingRaw = json['pricing'];
     List<PricingOption> pricingList = [];
     if (pricingRaw is List) {
-      pricingList = pricingRaw.map((e) => PricingOption.fromJson(Map<String, dynamic>.from(e))).toList();
+      pricingList = pricingRaw
+          .map((e) => PricingOption.fromJson(Map<String, dynamic>.from(e)))
+          .toList();
     }
 
     return Product(
@@ -64,5 +75,7 @@ class Product {
     );
   }
 
-  double get startingPrice => pricing.isNotEmpty ? pricing.map((p) => p.price).reduce((a, b) => a < b ? a : b) : price ?? 0;
+  double get startingPrice => pricing.isNotEmpty
+      ? pricing.map((p) => p.price).reduce((a, b) => a < b ? a : b)
+      : price ?? 0;
 }

@@ -3,7 +3,8 @@ import 'package:amplify_flutter/amplify_flutter.dart';
 
 class AuthService {
   static Future<SignInResult> signInWithEmail(String email, String password) =>
-      Amplify.Auth.signIn(username: email.toLowerCase().trim(), password: password);
+      Amplify.Auth.signIn(
+          username: email.toLowerCase().trim(), password: password);
 
   static Future<SignUpResult> signUpWithEmail({
     required String email,
@@ -26,7 +27,8 @@ class AuthService {
       );
 
   static Future<SignUpResult> confirmSignUp(String email, String code) =>
-      Amplify.Auth.confirmSignUp(username: email.toLowerCase().trim(), confirmationCode: code);
+      Amplify.Auth.confirmSignUp(
+          username: email.toLowerCase().trim(), confirmationCode: code);
 
   static Future<SignInResult> signInWithGoogle() =>
       Amplify.Auth.signInWithWebUI(provider: AuthProvider.google);

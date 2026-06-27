@@ -12,7 +12,8 @@ class ProductListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // Read category from route query params or constructor
-    final routeCategory = GoRouterState.of(context).uri.queryParameters['category'];
+    final routeCategory =
+        GoRouterState.of(context).uri.queryParameters['category'];
     final startCategory = initialCategory ?? routeCategory ?? 'All';
 
     return _ProductListView(startCategory: startCategory);
@@ -48,7 +49,8 @@ class _ProductListViewState extends ConsumerState<_ProductListView> {
         elevation: 0,
         title: Text(
           _selectedCategory == 'All' ? 'Shop All' : _selectedCategory,
-          style: const TextStyle(color: AppColors.leaf800, fontWeight: FontWeight.w800),
+          style: const TextStyle(
+              color: AppColors.leaf800, fontWeight: FontWeight.w800),
         ),
         iconTheme: const IconThemeData(color: AppColors.leaf800),
         actions: [
@@ -67,27 +69,36 @@ class _ProductListViewState extends ConsumerState<_ProductListView> {
             child: ListView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              children: ['All', 'Powders', 'Supplements', 'Oils & Care', 'Tea & Wellness'].map((cat) {
+              children: [
+                'All',
+                'Powders',
+                'Supplements',
+                'Oils & Care',
+                'Tea & Wellness'
+              ].map((cat) {
                 final selected = cat == _selectedCategory;
                 return GestureDetector(
                   onTap: () => setState(() => _selectedCategory = cat),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     margin: const EdgeInsets.only(right: 10),
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
                     decoration: BoxDecoration(
                       color: selected ? AppColors.leaf500 : Colors.white,
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(
                         color: selected ? AppColors.leaf500 : AppColors.leaf200,
                       ),
-                      boxShadow: selected ? [
-                        BoxShadow(
-                          color: AppColors.leaf500.withOpacity(0.3),
-                          blurRadius: 8,
-                          offset: const Offset(0, 4),
-                        )
-                      ] : null,
+                      boxShadow: selected
+                          ? [
+                              BoxShadow(
+                                color: AppColors.leaf500.withOpacity(0.3),
+                                blurRadius: 8,
+                                offset: const Offset(0, 4),
+                              )
+                            ]
+                          : null,
                     ),
                     child: Center(
                       child: Text(
@@ -110,17 +121,26 @@ class _ProductListViewState extends ConsumerState<_ProductListView> {
               data: (list) {
                 // Filter logic for new wellness categories
                 // Currently matching by name/type as a placeholder
-                final filtered = _selectedCategory == 'All' 
-                    ? list 
+                final filtered = _selectedCategory == 'All'
+                    ? list
                     : list.where((p) {
                         final name = p.name.toLowerCase();
                         final type = p.type.toLowerCase();
                         switch (_selectedCategory) {
-                          case 'Powders': return name.contains('powder');
-                          case 'Supplements': return type.contains('capsule') || name.contains('tablet');
-                          case 'Oils & Care': return type.contains('oil') || name.contains('lotion') || name.contains('paste');
-                          case 'Tea & Wellness': return name.contains('tea') || name.contains('infusion');
-                          default: return true;
+                          case 'Powders':
+                            return name.contains('powder');
+                          case 'Supplements':
+                            return type.contains('capsule') ||
+                                name.contains('tablet');
+                          case 'Oils & Care':
+                            return type.contains('oil') ||
+                                name.contains('lotion') ||
+                                name.contains('paste');
+                          case 'Tea & Wellness':
+                            return name.contains('tea') ||
+                                name.contains('infusion');
+                          default:
+                            return true;
                         }
                       }).toList();
 
@@ -131,7 +151,9 @@ class _ProductListViewState extends ConsumerState<_ProductListView> {
                       const SizedBox(height: 12),
                       Text(
                         'No products in $_selectedCategory yet',
-                        style: const TextStyle(color: AppColors.leaf600, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                            color: AppColors.leaf600,
+                            fontWeight: FontWeight.bold),
                       ),
                     ]),
                   );
@@ -157,7 +179,8 @@ class _ProductListViewState extends ConsumerState<_ProductListView> {
                   child: Text(
                     'Your Moringa collection will appear here once connected.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.leaf600, fontWeight: FontWeight.w500),
+                    style: TextStyle(
+                        color: AppColors.leaf600, fontWeight: FontWeight.w500),
                   ),
                 ),
               ),

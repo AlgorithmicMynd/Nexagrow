@@ -37,8 +37,7 @@ class AuthNotifier extends StateNotifier<AsyncValue<void>> {
     required String gender,
   }) async {
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-        () async => AuthService.signUpWithEmail(
+    state = await AsyncValue.guard(() async => AuthService.signUpWithEmail(
           email: email,
           password: password,
           name: name,

@@ -31,7 +31,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final email = _emailCtrl.text.trim();
     if (email.isEmpty || !email.contains('@')) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter your email address first, then tap Forgot Password.'), backgroundColor: AppColors.error),
+        const SnackBar(
+            content: Text(
+                'Enter your email address first, then tap Forgot Password.'),
+            backgroundColor: AppColors.error),
       );
       return;
     }
@@ -39,7 +42,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       await AuthService.resetPassword(email);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Password reset email sent! Check your inbox.'), backgroundColor: AppColors.success),
+        const SnackBar(
+            content: Text('Password reset email sent! Check your inbox.'),
+            backgroundColor: AppColors.success),
       );
     } catch (e) {
       if (!mounted) return;
@@ -66,33 +71,30 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _signIn() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     // Perform sign in
-    await ref.read(authNotifierProvider.notifier).signIn(
-      _emailCtrl.text.trim(), 
-      _passwordCtrl.text
-    );
-    
+    await ref
+        .read(authNotifierProvider.notifier)
+        .signIn(_emailCtrl.text.trim(), _passwordCtrl.text);
+
     // Check state AFTER the await
     final state = ref.read(authNotifierProvider);
-    
+
     if (state.hasError) {
       if (!mounted) return;
       final errorStr = state.error.toString();
-      
+
       if (errorStr.contains('UserNotConfirmedException')) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please verify your email before logging in.'), backgroundColor: AppColors.warning)
-        );
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Please verify your email before logging in.'),
+            backgroundColor: AppColors.warning));
         context.go('/verify-email?email=${_emailCtrl.text.trim()}');
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(_parseAuthError(errorStr)), 
-            backgroundColor: AppColors.error,
-            behavior: SnackBarBehavior.floating,
-          )
-        );
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(_parseAuthError(errorStr)),
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+        ));
       }
     } else if (!state.isLoading) {
       if (!mounted) return;
@@ -126,18 +128,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ],
                 ),
                 const SizedBox(height: 24),
-                const Text(AppStrings.login, style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+                const Text(AppStrings.login,
+                    style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary)),
                 const SizedBox(height: 8),
-                Text('Welcome back to ${AppStrings.appName}', style: const TextStyle(color: AppColors.textSecondary)),
+                Text('Welcome back to ${AppStrings.appName}',
+                    style: const TextStyle(color: AppColors.textSecondary)),
                 const SizedBox(height: 36),
                 TextFormField(
                   controller: _emailCtrl,
                   keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(
-                    labelText: AppStrings.email, 
-                    prefixIcon: Icon(Icons.email_outlined),
-                    hintText: 'example@gmail.com'
-                  ),
+                      labelText: AppStrings.email,
+                      prefixIcon: Icon(Icons.email_outlined),
+                      hintText: 'example@gmail.com'),
                   validator: (v) {
                     if (v == null || v.isEmpty) return 'Email is required';
                     if (!v.contains('@')) return 'Enter a valid email address';
@@ -152,31 +158,51 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     labelText: AppStrings.password,
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
-                      icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility), 
-                      onPressed: () => setState(() => _obscurePassword = !_obscurePassword)
-                    ),
+                        icon: Icon(_obscurePassword
+                            ? Icons.visibility_off
+                            : Icons.visibility),
+                        onPressed: () => setState(
+                            () => _obscurePassword = !_obscurePassword)),
                   ),
                   validator: (v) {
                     if (v == null || v.isEmpty) return 'Password is required';
-                    if (v.length < 8) return 'Password must be at least 8 characters';
+                    if (v.length < 8)
+                      return 'Password must be at least 8 characters';
                     return null;
                   },
                 ),
                 const SizedBox(height: 8),
-                Align(alignment: Alignment.centerRight, child: TextButton(onPressed: _forgotPassword, child: const Text(AppStrings.forgotPassword))),
+                Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                        onPressed: _forgotPassword,
+                        child: const Text(AppStrings.forgotPassword))),
                 const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: isLoading ? null : _signIn,
-                  child: isLoading ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Text(AppStrings.login),
+                  child: isLoading
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: Colors.white))
+                      : const Text(AppStrings.login),
                 ),
                 const SizedBox(height: 16),
                 OutlinedButton.icon(
-                  onPressed: isLoading ? null : () => ref.read(authNotifierProvider.notifier).signInWithGoogle(),
+                  onPressed: isLoading
+                      ? null
+                      : () => ref
+                          .read(authNotifierProvider.notifier)
+                          .signInWithGoogle(),
                   icon: const Icon(Icons.g_mobiledata, size: 24),
                   label: const Text(AppStrings.loginWithGoogle),
                 ),
                 const SizedBox(height: 24),
-                Center(child: TextButton(onPressed: () => context.go('/register'), child: const Text(AppStrings.dontHaveAccount))),
+                Center(
+                    child: TextButton(
+                        onPressed: () => context.go('/register'),
+                        child: const Text(AppStrings.dontHaveAccount))),
               ],
             ),
           ),

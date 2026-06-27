@@ -31,21 +31,32 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         title: TextField(
           controller: _ctrl,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Search products...', border: InputBorder.none, contentPadding: EdgeInsets.zero),
+          decoration: const InputDecoration(
+              hintText: 'Search products...',
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.zero),
           onChanged: (v) => ref.read(searchQueryProvider.notifier).state = v,
         ),
       ),
       body: results.when(
         data: (products) {
           if (products.isEmpty && _ctrl.text.isNotEmpty) {
-            return const Center(child: Text('No products found', style: TextStyle(color: AppColors.textSecondary)));
+            return const Center(
+                child: Text('No products found',
+                    style: TextStyle(color: AppColors.textSecondary)));
           }
           if (products.isEmpty) {
-            return const Center(child: Text('Start typing to search', style: TextStyle(color: AppColors.textSecondary)));
+            return const Center(
+                child: Text('Start typing to search',
+                    style: TextStyle(color: AppColors.textSecondary)));
           }
           return GridView.builder(
             padding: const EdgeInsets.all(16),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, childAspectRatio: 0.72, crossAxisSpacing: 12, mainAxisSpacing: 12),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                childAspectRatio: 0.72,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12),
             itemCount: products.length,
             itemBuilder: (_, i) => ProductCard(product: products[i]),
           );

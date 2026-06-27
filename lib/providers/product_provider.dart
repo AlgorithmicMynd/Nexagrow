@@ -2,7 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/models/product.dart';
 import '../core/services/product_service.dart';
 
-final productsProvider = FutureProvider.autoDispose<List<Product>>((ref) => ProductService.getProducts());
+final productsProvider = FutureProvider.autoDispose<List<Product>>(
+    (ref) => ProductService.getProducts());
 
 final popularProductsProvider = FutureProvider.autoDispose<List<Product>>(
   (ref) => ProductService.getProducts(type: 'popular'),
@@ -16,7 +17,8 @@ final boxesProvider = FutureProvider.autoDispose<List<Product>>(
   (ref) => ProductService.getBoxes(),
 );
 
-final productDetailProvider = FutureProvider.autoDispose.family<Product?, (String, String)>(
+final productDetailProvider =
+    FutureProvider.autoDispose.family<Product?, (String, String)>(
   (ref, args) => ProductService.getProductById(args.$1, args.$2),
 );
 

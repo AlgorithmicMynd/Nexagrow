@@ -65,7 +65,10 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
 
   Future<void> _placeOrder() async {
     if (!_formKey.currentState!.validate()) return;
-    setState(() { _isPlacingOrder = true; _statusMessage = null; });
+    setState(() {
+      _isPlacingOrder = true;
+      _statusMessage = null;
+    });
 
     try {
       final cartItems = ref.read(cartNotifierProvider).value ?? [];
@@ -78,7 +81,8 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
       if (_paymentMethod == 'razorpay') {
         // Step 1: Create a Razorpay order on the server to get a real order ID
         setState(() => _statusMessage = 'Creating payment order…');
-        final rzpOrder = await OrderService.createRazorpayOrder(totals['totalAmount']!);
+        final rzpOrder =
+            await OrderService.createRazorpayOrder(totals['totalAmount']!);
         final razorpayOrderId = rzpOrder['orderId'] as String;
 
         // Step 2: Save order data so the success callback can use it
@@ -86,12 +90,14 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         _pendingOrderData = {
           'userEmail': userEmail,
           'shippingAddress': _shippingAddress,
-          'cartItems': cartItems.map((item) => {
-            'productId': item.productId,
-            'productTable': item.productTable,
-            'quantity': item.quantity,
-            'selectedPricing': item.selectedPricing?.toJson(),
-          }).toList(),
+          'cartItems': cartItems
+              .map((item) => {
+                    'productId': item.productId,
+                    'productTable': item.productTable,
+                    'quantity': item.quantity,
+                    'selectedPricing': item.selectedPricing?.toJson(),
+                  })
+              .toList(),
           'totals': totals,
         };
 
@@ -112,12 +118,14 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         final result = await OrderService.createOrder(
           shippingAddress: _shippingAddress,
           paymentMethod: 'cash_on_delivery',
-          cartItems: cartItems.map((item) => {
-            'productId': item.productId,
-            'productTable': item.productTable,
-            'quantity': item.quantity,
-            'selectedPricing': item.selectedPricing?.toJson(),
-          }).toList(),
+          cartItems: cartItems
+              .map((item) => {
+                    'productId': item.productId,
+                    'productTable': item.productTable,
+                    'quantity': item.quantity,
+                    'selectedPricing': item.selectedPricing?.toJson(),
+                  })
+              .toList(),
           totals: totals,
         );
         if (!mounted) return;
@@ -125,18 +133,27 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         final orderId = result['order']?['orderId'] ?? 'your order';
         context.go('/orders');
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Order $orderId placed! 🎉'), backgroundColor: AppColors.success),
+          SnackBar(
+              content: Text('Order $orderId placed! 🎉'),
+              backgroundColor: AppColors.success),
         );
       }
     } catch (e) {
       _showError(e.toString().replaceFirst('ApiException(\\d+): ', ''));
     } finally {
-      if (mounted) setState(() { _isPlacingOrder = false; _statusMessage = null; });
+      if (mounted)
+        setState(() {
+          _isPlacingOrder = false;
+          _statusMessage = null;
+        });
     }
   }
 
   void _handleRazorpaySuccess(dynamic response) async {
-    setState(() { _isPlacingOrder = true; _statusMessage = 'Verifying payment…'; });
+    setState(() {
+      _isPlacingOrder = true;
+      _statusMessage = 'Verifying payment…';
+    });
     try {
       final result = await OrderService.verifyAndCreateRazorpayOrder(
         razorpayOrderId: response.orderId ?? '',
@@ -149,18 +166,30 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
       _pendingOrderData = null;
       context.go('/orders');
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Payment successful! Order ${result['orderId'] ?? ''} confirmed 🎉'), backgroundColor: AppColors.success),
+        SnackBar(
+            content: Text(
+                'Payment successful! Order ${result['orderId'] ?? ''} confirmed 🎉'),
+            backgroundColor: AppColors.success),
       );
     } catch (e) {
-      _showError('Payment verified but order creation failed. Contact support.');
+      _showError(
+          'Payment verified but order creation failed. Contact support.');
     } finally {
-      if (mounted) setState(() { _isPlacingOrder = false; _statusMessage = null; });
+      if (mounted)
+        setState(() {
+          _isPlacingOrder = false;
+          _statusMessage = null;
+        });
     }
   }
 
   void _handleRazorpayFailure(dynamic response) {
-    _showError('Payment failed: ${response.message ?? 'Unknown error'}. Please try again.');
-    setState(() { _isPlacingOrder = false; _statusMessage = null; });
+    _showError(
+        'Payment failed: ${response.message ?? 'Unknown error'}. Please try again.');
+    setState(() {
+      _isPlacingOrder = false;
+      _statusMessage = null;
+    });
   }
 
   void _showError(String msg) {
@@ -188,27 +217,78 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 children: [
                   _SectionTitle(AppStrings.shippingAddress),
                   const SizedBox(height: 12),
-                  TextFormField(controller: _nameCtrl, decoration: const InputDecoration(labelText: 'Full Name', prefixIcon: Icon(Icons.person_outline)), validator: (v) => (v?.trim().isEmpty ?? true) ? 'Required' : null),
+                  TextFormField(
+                      controller: _nameCtrl,
+                      decoration: const InputDecoration(
+                          labelText: 'Full Name',
+                          prefixIcon: Icon(Icons.person_outline)),
+                      validator: (v) =>
+                          (v?.trim().isEmpty ?? true) ? 'Required' : null),
                   const SizedBox(height: 12),
-                  TextFormField(controller: _phoneCtrl, keyboardType: TextInputType.phone, decoration: const InputDecoration(labelText: 'Phone Number', prefixIcon: Icon(Icons.phone_outlined)), validator: (v) => (v?.trim().length ?? 0) < 10 ? 'Enter a valid 10-digit number' : null),
+                  TextFormField(
+                      controller: _phoneCtrl,
+                      keyboardType: TextInputType.phone,
+                      decoration: const InputDecoration(
+                          labelText: 'Phone Number',
+                          prefixIcon: Icon(Icons.phone_outlined)),
+                      validator: (v) => (v?.trim().length ?? 0) < 10
+                          ? 'Enter a valid 10-digit number'
+                          : null),
                   const SizedBox(height: 12),
-                  TextFormField(controller: _address1Ctrl, decoration: const InputDecoration(labelText: 'Address', prefixIcon: Icon(Icons.location_on_outlined)), validator: (v) => (v?.trim().isEmpty ?? true) ? 'Required' : null),
+                  TextFormField(
+                      controller: _address1Ctrl,
+                      decoration: const InputDecoration(
+                          labelText: 'Address',
+                          prefixIcon: Icon(Icons.location_on_outlined)),
+                      validator: (v) =>
+                          (v?.trim().isEmpty ?? true) ? 'Required' : null),
                   const SizedBox(height: 12),
                   Row(children: [
-                    Expanded(child: TextFormField(controller: _cityCtrl, decoration: const InputDecoration(labelText: 'City'), validator: (v) => (v?.trim().isEmpty ?? true) ? 'Required' : null)),
+                    Expanded(
+                        child: TextFormField(
+                            controller: _cityCtrl,
+                            decoration:
+                                const InputDecoration(labelText: 'City'),
+                            validator: (v) => (v?.trim().isEmpty ?? true)
+                                ? 'Required'
+                                : null)),
                     const SizedBox(width: 12),
-                    Expanded(child: TextFormField(controller: _pincodeCtrl, keyboardType: TextInputType.number, maxLength: 6, decoration: const InputDecoration(labelText: 'Pincode', counterText: ''), validator: (v) => (v?.trim().length ?? 0) < 6 ? 'Invalid' : null)),
+                    Expanded(
+                        child: TextFormField(
+                            controller: _pincodeCtrl,
+                            keyboardType: TextInputType.number,
+                            maxLength: 6,
+                            decoration: const InputDecoration(
+                                labelText: 'Pincode', counterText: ''),
+                            validator: (v) => (v?.trim().length ?? 0) < 6
+                                ? 'Invalid'
+                                : null)),
                   ]),
                   const SizedBox(height: 12),
-                  TextFormField(controller: _stateCtrl, decoration: const InputDecoration(labelText: 'State', prefixIcon: Icon(Icons.map_outlined)), validator: (v) => (v?.trim().isEmpty ?? true) ? 'Required' : null),
+                  TextFormField(
+                      controller: _stateCtrl,
+                      decoration: const InputDecoration(
+                          labelText: 'State',
+                          prefixIcon: Icon(Icons.map_outlined)),
+                      validator: (v) =>
+                          (v?.trim().isEmpty ?? true) ? 'Required' : null),
                   const SizedBox(height: 28),
-
                   _SectionTitle(AppStrings.paymentMethod),
                   const SizedBox(height: 12),
-                  _PaymentOption(value: 'cash_on_delivery', label: AppStrings.cashOnDelivery, icon: Icons.money_outlined, selected: _paymentMethod == 'cash_on_delivery', onTap: () => setState(() => _paymentMethod = 'cash_on_delivery')),
-                  _PaymentOption(value: 'razorpay', label: AppStrings.payWithRazorpay, icon: Icons.payment_outlined, selected: _paymentMethod == 'razorpay', onTap: () => setState(() => _paymentMethod = 'razorpay')),
+                  _PaymentOption(
+                      value: 'cash_on_delivery',
+                      label: AppStrings.cashOnDelivery,
+                      icon: Icons.money_outlined,
+                      selected: _paymentMethod == 'cash_on_delivery',
+                      onTap: () =>
+                          setState(() => _paymentMethod = 'cash_on_delivery')),
+                  _PaymentOption(
+                      value: 'razorpay',
+                      label: AppStrings.payWithRazorpay,
+                      icon: Icons.payment_outlined,
+                      selected: _paymentMethod == 'razorpay',
+                      onTap: () => setState(() => _paymentMethod = 'razorpay')),
                   const SizedBox(height: 28),
-
                   _SectionTitle(AppStrings.orderSummary),
                   const SizedBox(height: 12),
                   Card(
@@ -216,11 +296,22 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                       padding: const EdgeInsets.all(16),
                       child: Column(
                         children: [
-                          _SummaryRow('Subtotal', '₹${totals['subtotal']!.toStringAsFixed(0)}'),
-                          _SummaryRow('Shipping', totals['shippingCost'] == 0 ? 'FREE' : '₹${totals['shippingCost']!.toStringAsFixed(0)}', valueColor: totals['shippingCost'] == 0 ? AppColors.success : null),
-                          _SummaryRow('Tax (GST)', '₹${totals['tax']!.toStringAsFixed(0)}'),
+                          _SummaryRow('Subtotal',
+                              '₹${totals['subtotal']!.toStringAsFixed(0)}'),
+                          _SummaryRow(
+                              'Shipping',
+                              totals['shippingCost'] == 0
+                                  ? 'FREE'
+                                  : '₹${totals['shippingCost']!.toStringAsFixed(0)}',
+                              valueColor: totals['shippingCost'] == 0
+                                  ? AppColors.success
+                                  : null),
+                          _SummaryRow('Tax (GST)',
+                              '₹${totals['tax']!.toStringAsFixed(0)}'),
                           const Divider(height: 20),
-                          _SummaryRow('Total', '₹${totals['totalAmount']!.toStringAsFixed(0)}', bold: true),
+                          _SummaryRow('Total',
+                              '₹${totals['totalAmount']!.toStringAsFixed(0)}',
+                              bold: true),
                         ],
                       ),
                     ),
@@ -233,20 +324,32 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
 
           // Sticky Place Order button
           Positioned(
-            left: 0, right: 0, bottom: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
             child: Container(
               color: AppColors.background,
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               child: ElevatedButton(
                 onPressed: _isPlacingOrder ? null : _placeOrder,
-                style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                style: ElevatedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52)),
                 child: _isPlacingOrder
-                    ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)),
-                        const SizedBox(width: 12),
-                        Text(_statusMessage ?? 'Processing…', style: const TextStyle(color: Colors.white)),
-                      ])
-                    : Text(_paymentMethod == 'razorpay' ? 'Pay ₹${totals['totalAmount']!.toStringAsFixed(0)}' : AppStrings.placeOrder),
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                            const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                    strokeWidth: 2, color: Colors.white)),
+                            const SizedBox(width: 12),
+                            Text(_statusMessage ?? 'Processing…',
+                                style: const TextStyle(color: Colors.white)),
+                          ])
+                    : Text(_paymentMethod == 'razorpay'
+                        ? 'Pay ₹${totals['totalAmount']!.toStringAsFixed(0)}'
+                        : AppStrings.placeOrder),
               ),
             ),
           ),
@@ -260,7 +363,11 @@ class _SectionTitle extends StatelessWidget {
   final String title;
   const _SectionTitle(this.title);
   @override
-  Widget build(BuildContext context) => Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary));
+  Widget build(BuildContext context) => Text(title,
+      style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+          color: AppColors.textPrimary));
 }
 
 class _PaymentOption extends StatelessWidget {
@@ -268,7 +375,12 @@ class _PaymentOption extends StatelessWidget {
   final IconData icon;
   final bool selected;
   final VoidCallback onTap;
-  const _PaymentOption({required this.value, required this.label, required this.icon, required this.selected, required this.onTap});
+  const _PaymentOption(
+      {required this.value,
+      required this.label,
+      required this.icon,
+      required this.selected,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -280,14 +392,24 @@ class _PaymentOption extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           color: selected ? AppColors.leaf50 : Colors.white,
-          border: Border.all(color: selected ? AppColors.primary : AppColors.leaf200, width: selected ? 2 : 1),
+          border: Border.all(
+              color: selected ? AppColors.primary : AppColors.leaf200,
+              width: selected ? 2 : 1),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(children: [
-          Icon(icon, color: selected ? AppColors.primary : AppColors.textSecondary),
+          Icon(icon,
+              color: selected ? AppColors.primary : AppColors.textSecondary),
           const SizedBox(width: 12),
-          Expanded(child: Text(label, style: TextStyle(color: selected ? AppColors.primary : AppColors.textPrimary, fontWeight: selected ? FontWeight.w600 : FontWeight.normal))),
-          if (selected) const Icon(Icons.check_circle, color: AppColors.primary),
+          Expanded(
+              child: Text(label,
+                  style: TextStyle(
+                      color:
+                          selected ? AppColors.primary : AppColors.textPrimary,
+                      fontWeight:
+                          selected ? FontWeight.w600 : FontWeight.normal))),
+          if (selected)
+            const Icon(Icons.check_circle, color: AppColors.primary),
         ]),
       ),
     );
@@ -298,15 +420,20 @@ class _SummaryRow extends StatelessWidget {
   final String label, value;
   final bool bold;
   final Color? valueColor;
-  const _SummaryRow(this.label, this.value, {this.bold = false, this.valueColor});
+  const _SummaryRow(this.label, this.value,
+      {this.bold = false, this.valueColor});
   @override
   Widget build(BuildContext context) {
-    final style = bold ? const TextStyle(fontWeight: FontWeight.bold, fontSize: 16) : const TextStyle(color: AppColors.textSecondary, fontSize: 14);
+    final style = bold
+        ? const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)
+        : const TextStyle(color: AppColors.textSecondary, fontSize: 14);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         Text(label, style: style),
-        Text(value, style: style.copyWith(color: valueColor ?? (bold ? AppColors.primary : null))),
+        Text(value,
+            style: style.copyWith(
+                color: valueColor ?? (bold ? AppColors.primary : null))),
       ]),
     );
   }

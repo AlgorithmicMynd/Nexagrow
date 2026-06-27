@@ -25,22 +25,26 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
 
   Future<void> _verify() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     await ref.read(authNotifierProvider.notifier).confirmSignUp(
-      widget.email, 
-      _codeCtrl.text.trim(),
-    );
-    
+          widget.email,
+          _codeCtrl.text.trim(),
+        );
+
     final state = ref.read(authNotifierProvider);
     if (!mounted) return;
-    
+
     if (state.hasError) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(state.error.toString()), backgroundColor: AppColors.error),
+        SnackBar(
+            content: Text(state.error.toString()),
+            backgroundColor: AppColors.error),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Email verified! You can now login.'), backgroundColor: AppColors.success),
+        const SnackBar(
+            content: Text('Email verified! You can now login.'),
+            backgroundColor: AppColors.success),
       );
       context.go('/login');
     }
@@ -63,7 +67,10 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
               children: [
                 const Text(
                   'Verify your account',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                  style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -78,14 +85,20 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                     labelText: AppStrings.verificationCode,
                     prefixIcon: Icon(Icons.security),
                   ),
-                  validator: (v) => v == null || v.isEmpty ? 'Enter the verification code' : null,
+                  validator: (v) => v == null || v.isEmpty
+                      ? 'Enter the verification code'
+                      : null,
                 ),
                 const SizedBox(height: 24),
                 ElevatedButton(
                   onPressed: isLoading ? null : _verify,
-                  child: isLoading 
-                    ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) 
-                    : const Text(AppStrings.confirm),
+                  child: isLoading
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: Colors.white))
+                      : const Text(AppStrings.confirm),
                 ),
               ],
             ),
