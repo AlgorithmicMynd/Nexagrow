@@ -81,10 +81,10 @@ flutter_launcher_icons:
   adaptive_icon_foreground: "assets/images/app_icon.png"
 
 flutter_native_splash:
-  background_image: "assets/images/mobile.png"
-  image: "assets/images/Nexagrow logo.png"
+  color: "#FAF8F5"
+  image: "assets/images/app_icon.png"
   android_12:
-    image: "assets/images/Nexagrow logo.png"
+    image: "assets/images/app_icon.png"
     color: "#FAF8F5"
   fullscreen: true
 
