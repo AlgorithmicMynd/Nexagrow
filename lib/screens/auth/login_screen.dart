@@ -73,7 +73,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     // Perform sign in
-    await ref
+    final result = await ref
         .read(authNotifierProvider.notifier)
         .signIn(_emailCtrl.text.trim(), _passwordCtrl.text);
 
@@ -96,10 +96,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           behavior: SnackBarBehavior.floating,
         ));
       }
-    } else if (!state.isLoading) {
+    } else if (!state.isLoading && result != null) {
       if (!mounted) return;
-      // If no error and not loading, we are logged in!
-      context.go(widget.redirectTo ?? '/');
+      
+      if (result.isSignedIn) {
+        // If fully signed in, redirect
+        context.go(widget.redirectTo ?? '/');
+      } else {
+        // If an additional step is required (e.g. password reset or MFA)
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('Additional step required: ${result.nextStep.signInStep.name}'),
+            backgroundColor: AppColors.warning,
+            duration: const Duration(seconds: 4)));
+      }
     }
   }
 

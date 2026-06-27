@@ -22,10 +22,16 @@ final isAuthenticatedProvider = FutureProvider<bool>((ref) async {
 class AuthNotifier extends StateNotifier<AsyncValue<void>> {
   AuthNotifier() : super(const AsyncValue.data(null));
 
-  Future<void> signIn(String email, String password) async {
+  Future<SignInResult?> signIn(String email, String password) async {
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-        () async => AuthService.signInWithEmail(email, password));
+    try {
+      final result = await AuthService.signInWithEmail(email, password);
+      state = const AsyncValue.data(null);
+      return result;
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+      return null;
+    }
   }
 
   Future<void> signUp({
